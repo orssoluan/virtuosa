@@ -1,1 +1,1418 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrega Final | Diagnóstico e Planejamento de Marketing e Vendas - Clínica Virtuosa Belém</title>
 
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 para Ícones e Infográficos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        virtuosa: {
+                            primary: '#FF008C',
+                            dark: '#C2006A',
+                            light: '#FFE6F4',
+                            secondary: '#F4F4F4',
+                        },
+                        v4: {
+                            red: '#E50914',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           VARIÁVEIS E ESTILOS GLOBAIS DA APRESENTAÇÃO
+           ========================================================= */
+        :root {
+            --brand-primary: #FF008C;
+            --primary-dark: #c2006a;
+            --secondary: #F4F4F4;
+            --primary: #FF008C;
+            --header-bg: #FF008C;
+            --text-main: #222222;
+            --text-light: #4a4a4a;
+            --bg-container: #F4F4F4;
+            --border-color: #dcdcdc;
+            --cell-bg: #FFFFFF;
+            --topic-bg: #F4F4F4;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            color: #18181b;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        /* Canvas da Animação Hero */
+        #hero-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Animação sutil de destaque na etapa 5 da Linha do Tempo */
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 15px 35px -5px rgba(255, 0, 140, 0.45), 0 0 0 0 rgba(255, 0, 140, 0.4);
+            }
+            50% {
+                box-shadow: 0 20px 45px -5px rgba(255, 0, 140, 0.6), 0 0 0 10px rgba(255, 0, 140, 0);
+            }
+        }
+
+        .timeline-highlight {
+            animation: pulseGlow 2.8s infinite ease-in-out;
+        }
+
+        /* =========================================================
+           ESTILOS DO CALENDÁRIO ESTRATÉGICO (GRÁFICO DE GANTT)
+           ========================================================= */
+        .gantt-wrapper {
+            width: 100%;
+            background: #FFFFFF;
+            padding: 36px;
+            border-radius: 24px;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e5e5e5;
+            overflow-x: auto;
+        }
+
+        .gantt-chart {
+            display: grid;
+            /* 1 coluna para Ação + 7 colunas para os meses (Dez/26 a Jun/27) */
+            grid-template-columns: 270px repeat(7, minmax(95px, 1fr));
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 0;
+            min-width: 860px;
+        }
+
+        .gantt-header {
+            background-color: var(--header-bg);
+            color: var(--secondary);
+            padding: 15px 10px;
+            font-weight: 700;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.22);
+            border-bottom: 3px solid var(--primary-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            font-size: 0.92rem;
+        }
+
+        .gantt-header:nth-child(8) { border-right: none; }
+        .gantt-header.topic { text-align: left; padding-left: 16px; }
+
+        .gantt-cell {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            min-height: 62px;
+            background-color: var(--cell-bg);
+            transition: background-color 0.15s ease;
+        }
+
+        /* Remove a borda direita da última coluna (8ª coluna no total) */
+        .gantt-cell:nth-child(8n) { border-right: none; }
+
+        /* Remove a borda inferior da última linha */
+        .gantt-cell:nth-last-child(-n+8) { border-bottom: none; }
+
+        .topic-cell {
+            font-weight: 600;
+            color: #18181b;
+            background-color: var(--topic-bg);
+            font-size: 0.92rem;
+            padding-left: 16px;
+        }
+
+        /* Destaque para ações a contratar */
+        .topic-cell.highlight-contratar {
+            background-color: #ffe6f4;
+            color: var(--brand-primary);
+            border-left: 4px solid var(--primary);
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .badge-contratar {
+            display: inline-block;
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .gantt-bar {
+            background-color: var(--primary);
+            height: 36px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 3px 8px rgba(255, 0, 140, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.75rem;
+        }
+
+        .gantt-bar::after {
+            content: '\f06e';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            opacity: 0.75;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .gantt-bar:hover::after {
+            opacity: 1;
+            transform: scale(1.15);
+        }
+
+        .gantt-bar.bar-contratar {
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--primary),
+                var(--primary) 10px,
+                var(--primary-dark) 10px,
+                var(--primary-dark) 20px
+            );
+            border: 2px solid var(--primary-dark);
+        }
+
+        .gantt-bar:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 15px rgba(255, 0, 140, 0.45);
+            background-color: var(--primary-dark);
+        }
+
+        /* Modal do Gantt */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(18, 18, 20, 0.80);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: #FFFFFF;
+            padding: 32px;
+            border-radius: 16px;
+            max-width: 640px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            border-top: 6px solid var(--brand-primary);
+            animation: modalFadeIn 0.25s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 20px;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+            color: #94a3b8;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover { color: var(--brand-primary); }
+
+        .modal-title {
+            color: var(--brand-primary);
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+            padding-right: 32px;
+            text-align: left;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+
+        .modal-desc {
+            color: var(--text-light);
+            line-height: 1.7;
+            font-size: 1.02rem;
+            margin-top: 8px;
+        }
+
+        .modal-meta {
+            margin-top: 22px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            color: var(--brand-primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .gantt-wrapper { padding: 14px; }
+            .gantt-chart {
+                grid-template-columns: 185px repeat(7, minmax(82px, 1fr));
+                min-width: 750px;
+            }
+            .gantt-header { font-size: 0.78rem; padding: 10px 5px; }
+            .topic-cell { font-size: 0.84rem; }
+        }
+    </style>
+</head>
+<body class="bg-white text-neutral-900 antialiased selection:bg-[#FF008C] selection:text-white">
+
+    <!-- =========================================================
+         TOPO COM LOGOTIPOS (NÃO FIXO NA ROLAGEM)
+         ========================================================= -->
+    <header id="top-header" class="relative w-full z-40 bg-white text-neutral-900 border-b border-neutral-200 shadow-sm">
+        <div class="w-full max-w-[1360px] mx-auto px-6 sm:px-12 h-20 md:h-24 grid grid-cols-12 items-center">
+            <!-- Coluna esquerda vazia para preservar o respiro e centralizar o logotipo do cliente -->
+            <div class="hidden md:block md:col-span-4"></div>
+
+            <!-- Logotipo do Cliente Centralizado -->
+            <div class="col-span-7 md:col-span-4 flex justify-start md:justify-center items-center">
+                <div id="client-logo-wrap" class="px-4 py-2 rounded-xl transition-all duration-300 flex items-center justify-center">
+                    <img
+                        id="client-logo"
+                        src="https://esteticavirtuosa.com.br/_next/static/media/logo.816376ff.svg"
+                        alt="Clínica Virtuosa Belém"
+                        class="h-10 sm:h-12 md:h-14 w-auto object-contain"
+                        onerror="this.onerror=null; this.src='https://placehold.co/220x64/FFFFFF/FF008C?text=Virtuosa';"
+                    >
+                </div>
+            </div>
+
+            <!-- Logotipo V4 Silva Anchieta & Co ao lado direito do logotipo do cliente -->
+            <div class="col-span-5 md:col-span-4 flex justify-end md:justify-start items-center md:pl-10 md:border-l md:border-neutral-200" id="v4-divider">
+                <div id="v4-logo-wrap" class="px-4 py-2 rounded-xl transition-all duration-300 flex items-center justify-center">
+                    <img
+                        id="v4-header-logo"
+                        src="https://i.imgur.com/jmzaox0.png"
+                        referrerpolicy="no-referrer"
+                        alt="V4 Silva Anchieta & Co"
+                        style="filter: brightness(0) saturate(100%) invert(13%) sepia(99%) saturate(7465%) hue-rotate(316deg) brightness(102%) contrast(106%);"
+                        class="h-8 sm:h-10 md:h-11 w-auto object-contain"
+                        onerror="handleImgurFallback(this, 'jmzaox0', 'V4')"
+                    >
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         SESSÃO 1: HERO COM ANIMAÇÃO DE REDE NO FUNDO (#FF008C) - 1 DOBRA INTEIRA
+         ========================================================= -->
+    <section id="hero-section" class="relative w-full min-h-[calc(100vh-5rem)] md:min-h-[calc(100vh-6rem)] lg:h-[calc(100vh-6rem)] lg:max-h-[calc(100vh-6rem)] flex items-center justify-center overflow-hidden bg-[#FF008C]">
+        <!-- Canvas da Animação de Rede fornecida -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+        <!-- Vinheta sutil nas bordas -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/20 pointer-events-none"></div>
+
+        <!-- Conteúdo Principal (Contido dentro da primeira dobra) -->
+        <div class="relative z-10 w-full max-w-5xl mx-auto px-6 sm:px-12 py-12 lg:py-8 text-center">
+            <!-- Tagline -->
+            <div class="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-[#F4F4F4]/15 backdrop-blur-md border border-[#F4F4F4]/40 text-[#F4F4F4] text-xs sm:text-sm font-bold uppercase tracking-[0.22em] mb-7 shadow-lg">
+                <i class="fa-solid fa-award text-[#F4F4F4]"></i>
+                <span>Entrega Final</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#F4F4F4] leading-[1.15] tracking-tight drop-shadow-md max-w-4xl mx-auto">
+                Diagnóstico e Planejamento de Marketing e Vendas
+            </h1>
+
+            <!-- Ícone visual limpo de rolagem -->
+            <div class="mt-10 lg:mt-12">
+                <a href="#linha-do-tempo" aria-label="Rolar" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#F4F4F4]/20 hover:bg-[#F4F4F4]/35 border border-[#F4F4F4]/40 text-[#F4F4F4] transition-all duration-300 animate-bounce">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SESSÃO 2: LINHA DO TEMPO VISUAL (FUNDO BRANCO) - 1 DOBRA INTEIRA
+         ========================================================= -->
+    <section id="linha-do-tempo" class="w-full lg:h-screen lg:max-h-screen lg:overflow-hidden flex items-center bg-white py-14 lg:py-8 border-b border-neutral-200">
+        <div class="w-full max-w-[1360px] mx-auto px-6 sm:px-12">
+            <!-- Cabeçalho da Sessão -->
+            <div class="text-center max-w-3xl mx-auto mb-10 lg:mb-14">
+                <div class="w-12 h-12 rounded-2xl bg-[#F4F4F4] text-[#FF008C] flex items-center justify-center text-lg mx-auto mb-4 border border-neutral-200">
+                    <i class="fa-solid fa-route"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-900 tracking-tight">
+                    ETAPAS DE ESTUDO DESSE PROJETO
+                </h2>
+            </div>
+
+            <!-- Linha do Tempo Visual contida nas margens -->
+            <div class="relative px-1">
+                <!-- Trilha horizontal conectora (Desktop) -->
+                <div class="hidden lg:block absolute top-11 left-[8%] right-[8%] h-1.5 rounded-full bg-gradient-to-r from-neutral-200 via-neutral-300 to-[#FF008C] z-0"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-6 relative z-10 items-stretch">
+
+                    <!-- Semana 1 -->
+                    <div class="bg-[#F4F4F4] rounded-3xl p-6 lg:p-7 border border-neutral-200 shadow-sm flex flex-col justify-between min-h-[180px] lg:min-h-[210px]">
+                        <div class="w-12 h-12 rounded-2xl bg-neutral-900 text-white flex items-center justify-center text-lg shadow-md mb-6">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <h3 class="text-base xl:text-lg font-bold text-neutral-900 leading-snug">
+                            Semana 1: Kick-Off e Oferta Principal
+                        </h3>
+                    </div>
+
+                    <!-- Semana 2 -->
+                    <a href="#semana-2" class="group bg-[#F4F4F4] hover:bg-white rounded-3xl p-6 lg:p-7 border border-neutral-200 hover:border-[#FF008C]/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between min-h-[180px] lg:min-h-[210px]">
+                        <div class="w-12 h-12 rounded-2xl bg-neutral-900 group-hover:bg-[#FF008C] text-white flex items-center justify-center text-lg shadow-md transition-colors mb-6">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                        <h3 class="text-base xl:text-lg font-bold text-neutral-900 leading-snug">
+                            Semana 2: Pesquisa de Mercado &amp; Posicionamento
+                        </h3>
+                    </a>
+
+                    <!-- Semana 3 -->
+                    <a href="#semana-3" class="group bg-[#F4F4F4] hover:bg-white rounded-3xl p-6 lg:p-7 border border-neutral-200 hover:border-[#FF008C]/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between min-h-[180px] lg:min-h-[210px]">
+                        <div class="w-12 h-12 rounded-2xl bg-neutral-900 group-hover:bg-[#FF008C] text-white flex items-center justify-center text-lg shadow-md transition-colors mb-6">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <h3 class="text-base xl:text-lg font-bold text-neutral-900 leading-snug">
+                            Semana 3: Diagnóstico de Marketing
+                        </h3>
+                    </a>
+
+                    <!-- Semana 4 -->
+                    <a href="#semana-4" class="group bg-[#F4F4F4] hover:bg-white rounded-3xl p-6 lg:p-7 border border-neutral-200 hover:border-[#FF008C]/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between min-h-[180px] lg:min-h-[210px]">
+                        <div class="w-12 h-12 rounded-2xl bg-neutral-900 group-hover:bg-[#FF008C] text-white flex items-center justify-center text-lg shadow-md transition-colors mb-6">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <h3 class="text-base xl:text-lg font-bold text-neutral-900 leading-snug">
+                            Semana 4: Diagnóstico de Comercial
+                        </h3>
+                    </a>
+
+                    <!-- Semana 5: DESTAQUE ESPECIAL - PLANO DE MARKETING E VENDAS -->
+                    <a href="#artefatos-execucao" class="timeline-highlight relative bg-[#FF008C] text-white rounded-3xl p-6 lg:p-7 border-2 border-white ring-4 ring-[#FF008C] lg:-translate-y-1.5 transition-transform duration-300 flex flex-col justify-between min-h-[180px] lg:min-h-[210px] md:col-span-2 lg:col-span-1">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-white text-[#FF008C] flex items-center justify-center text-lg font-black shadow-lg">
+                                <i class="fa-solid fa-flag-checkered"></i>
+                            </div>
+                            <i class="fa-solid fa-star text-white text-base"></i>
+                        </div>
+                        <h3 class="text-lg xl:text-xl font-black text-white leading-snug">
+                            Semana 5: Plano de Marketing e Vendas
+                        </h3>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SESSÃO 3: NOSSO NORTE (FUNDO PRETO/NEUTRO ESCURO)
+         ========================================================= -->
+    <section id="nosso-norte" class="w-full lg:h-screen lg:max-h-screen lg:overflow-hidden flex items-center bg-neutral-950 text-white py-16 lg:py-10 relative overflow-hidden">
+        <!-- Luzes suaves de fundo -->
+        <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-[#FF008C]/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-24 -bottom-24 w-96 h-96 rounded-full bg-[#FF008C]/10 blur-3xl pointer-events-none"></div>
+
+        <div class="w-full max-w-5xl mx-auto px-6 sm:px-12 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-[#FF008C] text-white font-extrabold text-xs sm:text-sm uppercase tracking-widest mb-7 shadow-lg">
+                <i class="fa-solid fa-compass"></i>
+                <span>NOSSO NORTE:</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-10 max-w-4xl mx-auto">
+                Qual o principal objetivo que deseja alcançar com a V4 Company?
+            </h2>
+
+            <div class="relative bg-neutral-900/90 border-t-4 border-[#FF008C] rounded-3xl p-8 sm:p-12 shadow-2xl border border-neutral-800 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-[#FF008C]/15 border border-[#FF008C]/40 text-[#FF008C] flex items-center justify-center text-xl mx-auto mb-6">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <p class="text-lg sm:text-2xl text-[#F4F4F4] font-medium leading-relaxed">
+                    Estruturar uma estratégia de marketing orientada a resultados, compreendendo onde, como e quanto investir para atrair leads qualificados, aumentar a conversão em vendas e gerar crescimento sustentável do faturamento.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SESSÃO 4: 2ª SEMANA - PESQUISA DE MERCADO & POSICIONAMENTO (FUNDO #F4F4F4) - 1 DOBRA INTEIRA
+         ========================================================= -->
+    <section id="semana-2" class="w-full lg:h-screen lg:max-h-screen lg:overflow-hidden flex items-center bg-[#F4F4F4] py-14 lg:py-8 border-b border-neutral-200">
+        <div class="w-full max-w-[1320px] mx-auto px-6 sm:px-12">
+
+            <!-- Cabeçalho da Sessão -->
+            <div class="text-center max-w-3xl mx-auto mb-8 lg:mb-8">
+                <div class="w-11 h-11 rounded-2xl bg-white text-[#FF008C] flex items-center justify-center text-lg mx-auto mb-3 border border-neutral-200 shadow-sm">
+                    <i class="fa-solid fa-magnifying-glass-location"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-900 tracking-tight">
+                    2ª semana - Pesquisa de Mercado &amp; Posicionamento
+                </h2>
+            </div>
+
+            <!-- Grid dos Fatos e Planos de Ação contido na dobra -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+
+                <!-- Card Fato 01 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-neutral-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-neutral-900 text-white flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-phone-slash"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-neutral-900 leading-snug">
+                            Fato 01: Quatro telefones diluem a marca
+                        </h3>
+                        <p class="text-neutral-600 text-sm sm:text-base mt-2 leading-relaxed">
+                            Quatro telefones, quatro nomes e três sites; a IA já repassa o número errado.
+                        </p>
+                    </div>
+
+                    <!-- Plano de Ação 01 -->
+                    <div class="mt-5 bg-[#FFE6F4]/55 border-l-4 border-[#FF008C] rounded-2xl p-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF008C] text-white text-[11px] font-extrabold uppercase tracking-wider mb-2.5">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>PLANO DE AÇÃO</span>
+                        </div>
+                        <p class="text-neutral-900 font-semibold text-sm sm:text-base leading-relaxed">
+                            Definir um WhatsApp oficial e replicá-lo em Maps, site, bio, Linktree, cadastros e anúncios, corrigindo a ficha do Google após 08/01.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card Fato 02 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-neutral-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-neutral-900 text-white flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-users-viewfinder"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-neutral-900 leading-snug">
+                            Fato 02: Maior base da rede, perfil sem venda
+                        </h3>
+                        <p class="text-neutral-600 text-sm sm:text-base mt-2 leading-relaxed">
+                            26,7 mil seguidores, sem pesca diária.
+                        </p>
+                    </div>
+
+                    <!-- Plano de Ação 02 -->
+                    <div class="mt-5 bg-[#FFE6F4]/55 border-l-4 border-[#FF008C] rounded-2xl p-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF008C] text-white text-[11px] font-extrabold uppercase tracking-wider mb-2.5">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>PLANO DE AÇÃO</span>
+                        </div>
+                        <p class="text-neutral-900 font-semibold text-sm sm:text-base leading-relaxed">
+                            Iniciar pesca diária no direct em dois blocos de 30 minutos. Dono: SDR e social media.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Botão de acesso ao material (Mesma Aba) -->
+            <div class="mt-7 lg:mt-8 text-center">
+                <a
+                    href="https://orssoluan.github.io/virtuosa/pesquisa"
+                    target="_self"
+                    class="inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-2xl bg-[#FF008C] hover:bg-[#c2006a] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-[#FF008C]/25 hover:-translate-y-0.5 transition-all duration-200"
+                >
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Clique para acessar o material</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SESSÃO 5: 3ª SEMANA - DIAGNÓSTICO MARKETING (FUNDO BRANCO) - 1 DOBRA INTEIRA
+         ========================================================= -->
+    <section id="semana-3" class="w-full lg:h-screen lg:max-h-screen lg:overflow-hidden flex items-center bg-white py-14 lg:py-8 border-b border-neutral-200">
+        <div class="w-full max-w-[1320px] mx-auto px-6 sm:px-12">
+
+            <!-- Cabeçalho da Sessão -->
+            <div class="text-center max-w-3xl mx-auto mb-8 lg:mb-7">
+                <div class="w-11 h-11 rounded-2xl bg-[#F4F4F4] text-[#FF008C] flex items-center justify-center text-lg mx-auto mb-3 border border-neutral-200">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-900 tracking-tight">
+                    3ª semana - Diagnóstico Marketing
+                </h2>
+            </div>
+
+            <!-- Os 5 Planos de Ação Integrais ajustados para caber em 1 dobra -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 lg:gap-5">
+
+                <!-- Plano de Ação 1 -->
+                <div class="lg:col-span-2 bg-[#F4F4F4] hover:bg-white rounded-3xl p-5 xl:p-6 border border-neutral-200 hover:border-[#FF008C] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div class="w-10 h-10 rounded-xl bg-white text-[#FF008C] flex items-center justify-center text-base border border-neutral-200 shadow-sm mb-3.5">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <p class="text-neutral-900 font-semibold text-sm xl:text-base leading-relaxed">
+                        Plano de Ação: Ativar a API de Conversões e o Pixel parado desde 13/11, com eventos de agendamento e compra e origem do lead no Belle.
+                    </p>
+                </div>
+
+                <!-- Plano de Ação 2 -->
+                <div class="lg:col-span-2 bg-[#F4F4F4] hover:bg-white rounded-3xl p-5 xl:p-6 border border-neutral-200 hover:border-[#FF008C] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div class="w-10 h-10 rounded-xl bg-white text-[#FF008C] flex items-center justify-center text-base border border-neutral-200 shadow-sm mb-3.5">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <p class="text-neutral-900 font-semibold text-sm xl:text-base leading-relaxed">
+                        Plano de Ação: Dividir os R$ 4.000/mês entre corporal de Carnaval (glúteo, Velaryan, a partir de 10/01) e facial do inverno amazônico (laser CO2, microfocado, limpeza de pele).
+                    </p>
+                </div>
+
+                <!-- Plano de Ação 3 -->
+                <div class="lg:col-span-2 bg-[#F4F4F4] hover:bg-white rounded-3xl p-5 xl:p-6 border border-neutral-200 hover:border-[#FF008C] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div class="w-10 h-10 rounded-xl bg-white text-[#FF008C] flex items-center justify-center text-lg border border-neutral-200 shadow-sm mb-3.5">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <p class="text-neutral-900 font-semibold text-sm xl:text-base leading-relaxed">
+                        Plano de Ação: Unificar as 4 campanhas em uma de conversão por WhatsApp, com mulheres de 30 a 55 anos em Belém e Ananindeua, sem Audience Network.
+                    </p>
+                </div>
+
+                <!-- Plano de Ação 4 -->
+                <div class="lg:col-span-3 bg-[#F4F4F4] hover:bg-white rounded-3xl p-5 xl:p-6 border border-neutral-200 hover:border-[#FF008C] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div class="w-10 h-10 rounded-xl bg-white text-[#FF008C] flex items-center justify-center text-base border border-neutral-200 shadow-sm mb-3.5">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <p class="text-neutral-900 font-semibold text-sm xl:text-base leading-relaxed">
+                        Plano de Ação: Replicar o antes e depois do Velaryan (R$ 3,74/conversa) e aplicá-lo ao microfocado e ao laser CO2, com plano, parcela, Umarizal e nota 4,9.
+                    </p>
+                </div>
+
+                <!-- Plano de Ação 5 -->
+                <div class="lg:col-span-3 bg-[#F4F4F4] hover:bg-white rounded-3xl p-5 xl:p-6 border border-neutral-200 hover:border-[#FF008C] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div class="w-10 h-10 rounded-xl bg-white text-[#FF008C] flex items-center justify-center text-base border border-neutral-200 shadow-sm mb-3.5">
+                        <i class="fa-solid fa-magnifying-glass-dollar"></i>
+                    </div>
+                    <p class="text-neutral-900 font-semibold text-sm xl:text-base leading-relaxed">
+                        Plano de Ação: Investir em Google Search local com "lipo sem corte" (9.900 buscas/mês) e "velaryan" (2.400) após 08/01, capturando a procura corporal pré-Carnaval.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Botão de acesso ao material (Mesma Aba) -->
+            <div class="mt-6 lg:mt-7 text-center">
+                <a
+                    href="https://orssoluan.github.io/virtuosa/marketing"
+                    target="_self"
+                    class="inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-2xl bg-[#FF008C] hover:bg-[#c2006a] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-[#FF008C]/25 hover:-translate-y-0.5 transition-all duration-200"
+                >
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Clique para acessar o material</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SESSÃO 6: 4ª SEMANA - DIAGNÓSTICO COMERCIAL (FUNDO #F4F4F4) - 1 DOBRA INTEIRA
+         ========================================================= -->
+    <section id="semana-4" class="w-full lg:h-screen lg:max-h-screen lg:overflow-hidden flex items-center bg-[#F4F4F4] py-14 lg:py-8 border-b border-neutral-200">
+        <div class="w-full max-w-[1320px] mx-auto px-6 sm:px-12">
+
+            <!-- Cabeçalho da Sessão -->
+            <div class="text-center max-w-3xl mx-auto mb-8 lg:mb-8">
+                <div class="w-11 h-11 rounded-2xl bg-white text-[#FF008C] flex items-center justify-center text-lg mx-auto mb-3 border border-neutral-200 shadow-sm">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-900 tracking-tight">
+                    4ª semana - Diagnóstico Comercial
+                </h2>
+            </div>
+
+            <!-- 3 Cards de Fatos e Planos de Ação Comerciais ajustados para 1 dobra -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7">
+
+                <!-- Fato 1 -->
+                <div class="bg-white rounded-3xl p-6 xl:p-7 shadow-sm border border-neutral-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-neutral-900 text-white flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-people-arrows"></i>
+                        </div>
+
+                        <h3 class="text-lg xl:text-xl font-extrabold text-neutral-900 leading-snug">
+                            Fato 1: Estrutura de time – ninguém é dono do lead
+                        </h3>
+                        <p class="text-neutral-600 text-sm xl:text-base mt-2 leading-relaxed">
+                            60 a 80 leads/dia sem pessoa dedicada; recepcionista acumula celular, avaliações e treinamento.
+                        </p>
+                    </div>
+
+                    <div class="mt-5 bg-[#FFE6F4]/55 border-l-4 border-[#FF008C] rounded-2xl p-4 xl:p-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF008C] text-white text-[11px] font-extrabold uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>PLANO DE AÇÃO</span>
+                        </div>
+                        <p class="text-neutral-900 font-semibold text-sm xl:text-base leading-relaxed">
+                            Contratar SDR interna, com seleção e treino de duas semanas conduzidos pela Drielle.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Fato 2 -->
+                <div class="bg-white rounded-3xl p-6 xl:p-7 shadow-sm border border-neutral-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-neutral-900 text-white flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-plug-circle-xmark"></i>
+                        </div>
+
+                        <h3 class="text-lg xl:text-xl font-extrabold text-neutral-900 leading-snug">
+                            Fato 2: Tecnologia – Belle contratado e desligado
+                        </h3>
+                        <p class="text-neutral-600 text-sm xl:text-base mt-2 leading-relaxed">
+                            18.950 contatos parados em "Novo Contato"; WhatsApp desconectado e lembretes desligados.
+                        </p>
+                    </div>
+
+                    <div class="mt-5 bg-[#FFE6F4]/55 border-l-4 border-[#FF008C] rounded-2xl p-4 xl:p-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF008C] text-white text-[11px] font-extrabold uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>PLANO DE AÇÃO</span>
+                        </div>
+                        <p class="text-neutral-900 font-semibold text-sm xl:text-base leading-relaxed">
+                            Contratar WhatsApp Oficial no BelleChat e fazer implementação conforme documento da V4 que será disponibilizado.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Fato 3 -->
+                <div class="bg-white rounded-3xl p-6 xl:p-7 shadow-sm border border-neutral-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-neutral-900 text-white flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+
+                        <h3 class="text-lg xl:text-xl font-extrabold text-neutral-900 leading-snug">
+                            Fato 3: Gestão comercial – meta sem rotina
+                        </h3>
+                        <p class="text-neutral-600 text-sm xl:text-base mt-2 leading-relaxed">
+                            R$ 200 mil sem cascatemento, sem reunião fixa e venda presa à Drielle.
+                        </p>
+                    </div>
+
+                    <div class="mt-5 bg-[#FFE6F4]/55 border-l-4 border-[#FF008C] rounded-2xl p-4 xl:p-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF008C] text-white text-[11px] font-extrabold uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>PLANO DE AÇÃO</span>
+                        </div>
+                        <p class="text-neutral-900 font-semibold text-sm xl:text-base leading-relaxed">
+                            Fixar reunião comercial de 45 minutos toda segunda com o funil reverso, placar diário por cadeira e Drielle como líder.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Botão de acesso ao material (Mesma Aba) -->
+            <div class="mt-7 lg:mt-8 text-center">
+                <a
+                    href="https://orssoluan.github.io/virtuosa/comercial"
+                    target="_self"
+                    class="inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-2xl bg-[#FF008C] hover:bg-[#c2006a] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-[#FF008C]/25 hover:-translate-y-0.5 transition-all duration-200"
+                >
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Clique para acessar o material</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SESSÃO 7: ARTEFATOS PARA EXECUÇÃO - BLOCO DE 6 CONTÊINERES (FUNDO BRANCO) - 1 DOBRA INTEIRA
+         ========================================================= -->
+    <section id="artefatos-execucao" class="w-full lg:h-screen lg:max-h-screen lg:overflow-hidden flex items-center bg-white py-14 lg:py-6 border-b border-neutral-200">
+        <div class="w-full max-w-[1320px] mx-auto px-6 sm:px-12">
+
+            <!-- Cabeçalho da Sessão -->
+            <div class="flex items-center justify-center gap-3.5 mb-8 lg:mb-5">
+                <div class="w-10 h-10 rounded-xl bg-[#F4F4F4] text-[#FF008C] flex items-center justify-center text-base border border-neutral-200 shrink-0">
+                    <i class="fa-solid fa-toolbox"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-900 tracking-tight">
+                    Artefatos para execução:
+                </h2>
+            </div>
+
+            <!-- Bloco de 6 Contêineres dimensionado para caber 100% em uma única dobra de tela -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-5">
+
+                <!-- Contêiner 1: Manual de Identidade Visual -->
+                <div class="group bg-[#F4F4F4] rounded-2xl p-5 lg:p-4 xl:p-5 border border-neutral-200 hover:border-[#FF008C] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-900 text-white text-[11px] font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-palette text-[#FF008C]"></i> Uso da agência
+                            </span>
+                        </div>
+                        <h3 class="text-base xl:text-lg font-extrabold text-neutral-900 mb-2.5 leading-tight">
+                            Manual de Identidade Visual
+                        </h3>
+
+                        <div class="relative w-full h-44 lg:h-[13vh] lg:min-h-[82px] lg:max-h-[145px] rounded-xl overflow-hidden bg-white border border-neutral-200 mb-3 shadow-inner cursor-pointer" onclick="openImagePreview(this.querySelector('img').src)">
+                            <img
+                                src="https://i.imgur.com/fMtGASW.png"
+                                referrerpolicy="no-referrer"
+                                alt="Manual de Identidade Visual"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="handleImgurFallback(this, 'fMtGASW', 'Manual+de+Identidade+Visual')"
+                            >
+                        </div>
+                    </div>
+
+                    <a
+                        href="https://drive.google.com/file/d/14rdwPCeti5sK-rxD7FOCAar2sBEEDf4T/view"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF008C] hover:bg-[#c2006a] text-white font-bold text-sm shadow-md transition-all duration-200"
+                    >
+                        <i class="fa-solid fa-download"></i>
+                        <span>Baixar o material</span>
+                    </a>
+                </div>
+
+                <!-- Contêiner 2: Criativos para anúncio -->
+                <div class="group bg-[#F4F4F4] rounded-2xl p-5 lg:p-4 xl:p-5 border border-neutral-200 hover:border-[#FF008C] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-900 text-white text-[11px] font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-photo-film text-[#FF008C]"></i> Uso da agência
+                            </span>
+                        </div>
+                        <h3 class="text-base xl:text-lg font-extrabold text-neutral-900 mb-2.5 leading-tight">
+                            Criativos para anúncio
+                        </h3>
+
+                        <div class="relative w-full h-44 lg:h-[13vh] lg:min-h-[82px] lg:max-h-[145px] rounded-xl overflow-hidden bg-white border border-neutral-200 mb-3 shadow-inner cursor-pointer" onclick="openImagePreview(this.querySelector('img').src)">
+                            <img
+                                src="https://i.imgur.com/MMGMPCY.png"
+                                referrerpolicy="no-referrer"
+                                alt="Criativos para anúncio"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="handleImgurFallback(this, 'MMGMPCY', 'Criativos+para+anuncio')"
+                            >
+                        </div>
+                    </div>
+
+                    <a
+                        href="https://drive.google.com/drive/folders/1P8VaCkbdlnNRr9ki20UymFeuCHZOtUMo"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF008C] hover:bg-[#c2006a] text-white font-bold text-sm shadow-md transition-all duration-200"
+                    >
+                        <i class="fa-solid fa-download"></i>
+                        <span>Baixar o material</span>
+                    </a>
+                </div>
+
+                <!-- Contêiner 3: Landing Page -->
+                <div class="group bg-[#F4F4F4] rounded-2xl p-5 lg:p-4 xl:p-5 border border-neutral-200 hover:border-[#FF008C] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-900 text-white text-[11px] font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-laptop-code text-[#FF008C]"></i> Uso da agência
+                            </span>
+                        </div>
+                        <h3 class="text-base xl:text-lg font-extrabold text-neutral-900 mb-2.5 leading-tight">
+                            Landing Page
+                        </h3>
+
+                        <div class="relative w-full h-44 lg:h-[13vh] lg:min-h-[82px] lg:max-h-[145px] rounded-xl overflow-hidden bg-white border border-neutral-200 mb-3 shadow-inner cursor-pointer" onclick="openImagePreview(this.querySelector('img').src)">
+                            <img
+                                src="https://i.imgur.com/JSsFHqm.png"
+                                referrerpolicy="no-referrer"
+                                alt="Landing Page"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="handleImgurFallback(this, 'JSsFHqm', 'Landing+Page')"
+                            >
+                        </div>
+                    </div>
+
+                    <a
+                        href="https://esteticavirtuosa.com.br/belem"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF008C] hover:bg-[#c2006a] text-white font-bold text-sm shadow-md transition-all duration-200"
+                    >
+                        <i class="fa-solid fa-download"></i>
+                        <span>Baixar o material</span>
+                    </a>
+                </div>
+
+                <!-- Contêiner 4: Manual de implementação do CRM Belle -->
+                <div class="group bg-[#F4F4F4] rounded-2xl p-5 lg:p-4 xl:p-5 border border-neutral-200 hover:border-[#FF008C] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-900 text-white text-[11px] font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-gears text-[#FF008C]"></i> Uso da agência
+                            </span>
+                        </div>
+                        <h3 class="text-base xl:text-lg font-extrabold text-neutral-900 mb-2.5 leading-tight">
+                            Manual de implementação do CRM Belle
+                        </h3>
+
+                        <div class="relative w-full h-44 lg:h-[13vh] lg:min-h-[82px] lg:max-h-[145px] rounded-xl overflow-hidden bg-white border border-neutral-200 mb-3 shadow-inner cursor-pointer" onclick="openImagePreview(this.querySelector('img').src)">
+                            <img
+                                src="https://i.imgur.com/fgkHcj3.png"
+                                referrerpolicy="no-referrer"
+                                alt="Manual de implementação do CRM Belle"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="handleImgurFallback(this, 'fgkHcj3', 'Manual+CRM+Belle')"
+                            >
+                        </div>
+                    </div>
+
+                    <a
+                        href="https://drive.google.com/file/d/16eP2TRBkc3eIKyNQ3u2IoTsoBwR7AU6p/view"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF008C] hover:bg-[#c2006a] text-white font-bold text-sm shadow-md transition-all duration-200"
+                    >
+                        <i class="fa-solid fa-download"></i>
+                        <span>Baixar o material</span>
+                    </a>
+                </div>
+
+                <!-- Contêiner 5: Playbook Comercial -->
+                <div class="group bg-[#FFE6F4]/45 rounded-2xl p-5 lg:p-4 xl:p-5 border-2 border-[#FF008C]/30 hover:border-[#FF008C] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FF008C] text-white text-[11px] font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-book-open"></i> Uso da Virtuosa Belém
+                            </span>
+                        </div>
+                        <h3 class="text-base xl:text-lg font-extrabold text-neutral-900 mb-2.5 leading-tight">
+                            Playbook Comercial
+                        </h3>
+
+                        <div class="relative w-full h-44 lg:h-[13vh] lg:min-h-[82px] lg:max-h-[145px] rounded-xl overflow-hidden bg-white border border-neutral-200 mb-3 shadow-inner cursor-pointer" onclick="openImagePreview(this.querySelector('img').src)">
+                            <img
+                                src="https://i.imgur.com/6eaGNO4.png"
+                                referrerpolicy="no-referrer"
+                                alt="Playbook Comercial"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="handleImgurFallback(this, '6eaGNO4', 'Playbook+Comercial')"
+                            >
+                        </div>
+                    </div>
+
+                    <a
+                        href="https://drive.google.com/file/d/1kJFD52C-_h2pNqvxUTlOvnBP6bohxFb5/view"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-neutral-900 hover:bg-[#FF008C] text-white font-bold text-sm shadow-md transition-all duration-200"
+                    >
+                        <i class="fa-solid fa-download"></i>
+                        <span>Baixar o material</span>
+                    </a>
+                </div>
+
+                <!-- Contêiner 6: Planilha Fúnil Reverso -->
+                <div class="group bg-[#FFE6F4]/45 rounded-2xl p-5 lg:p-4 xl:p-5 border-2 border-[#FF008C]/30 hover:border-[#FF008C] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FF008C] text-white text-[11px] font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-table"></i> Uso da Virtuosa Belém
+                            </span>
+                        </div>
+                        <h3 class="text-base xl:text-lg font-extrabold text-neutral-900 mb-2.5 leading-tight">
+                            Planilha Fúnil Reverso
+                        </h3>
+
+                        <div class="relative w-full h-44 lg:h-[13vh] lg:min-h-[82px] lg:max-h-[145px] rounded-xl overflow-hidden bg-white border border-neutral-200 mb-3 shadow-inner cursor-pointer" onclick="openImagePreview(this.querySelector('img').src)">
+                            <img
+                                src="https://i.imgur.com/Yndjw9v.png"
+                                referrerpolicy="no-referrer"
+                                alt="Planilha Fúnil Reverso"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="handleImgurFallback(this, 'Yndjw9v', 'Planilha+Funil+Reverso')"
+                            >
+                        </div>
+                    </div>
+
+                    <a
+                        href="https://docs.google.com/spreadsheets/d/1H0X5Vx-c1yude3luH_v7a7-ZpQr1nX2YuFF6hu8B7XM/edit?gid=383049675#gid=383049675"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-neutral-900 hover:bg-[#FF008C] text-white font-bold text-sm shadow-md transition-all duration-200"
+                    >
+                        <i class="fa-solid fa-download"></i>
+                        <span>Baixar o material</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SESSÃO 8: CALENDÁRIO ESTRATÉGICO PARA OS PRÓXIMOS 6 MESES - GRÁFICO DE GANTT (FUNDO #F4F4F4)
+         ========================================================= -->
+    <section id="calendario-estrategico" class="w-full bg-[#F4F4F4] py-28 md:py-36 lg:py-44 border-b border-neutral-200">
+        <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-12">
+
+            <!-- Cabeçalho da Sessão -->
+            <div class="text-center max-w-3xl mx-auto mb-16 lg:mb-24">
+                <div class="w-14 h-14 rounded-2xl bg-white text-[#FF008C] flex items-center justify-center text-xl mx-auto mb-6 border border-neutral-200 shadow-sm">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
+                    Calendário Estratégico para os próximos 6 meses
+                </h2>
+            </div>
+
+            <!-- Contêiner do Gráfico de Gantt 100% Integral -->
+            <div class="gantt-wrapper">
+                <div class="gantt-chart">
+                    <div class="gantt-header topic">Ação / Tópico</div>
+                    <div class="gantt-header">Dezembro<br><small>2026</small></div>
+                    <div class="gantt-header">Janeiro<br><small>2027</small></div>
+                    <div class="gantt-header">Fevereiro<br><small>2027</small></div>
+                    <div class="gantt-header">Março<br><small>2027</small></div>
+                    <div class="gantt-header">Abril<br><small>2027</small></div>
+                    <div class="gantt-header">Maio<br><small>2027</small></div>
+                    <div class="gantt-header">Junho<br><small>2027</small></div>
+
+                    <!-- Mês 1: Dezembro 2026 -->
+                    <div class="gantt-cell topic-cell">Abrir direct e campanhas</div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Abrir direct e campanhas', 'Cliente: liberar no Instagram os pedidos de mensagem de todas as pessoas (Configurações, Mensagens e respostas a stories, Controles de mensagens); designar a vendedora que atende o WhatsApp para acompanhar o direct; avisar a agência atual para manter as campanhas como estão até a saída, sem desligar nada; confirmar no grupo se o &quot;rádio corporal&quot; é só radiofrequência; pedir, após cada atendimento, avaliação no Google citando o procedimento feito. Agência: mandar mensagem de um perfil que não segue e conferir a resposta no mesmo dia.', 'Dezembro 2026')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <div class="gantt-cell topic-cell">Corrigir dados nos canais</div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Corrigir dados nos canais', 'Agência: aplicar no Instagram, no Facebook e no Linktree o nome, o WhatsApp, o horário e o site definidos e o endereço Tv. Alm. Wandenkolk, 1020 - Umarizal, Belém; trocar &quot;Av. Almte Wandenkolk&quot; do Facebook por esse endereço; mandar ao Kauan o WhatsApp definido para o site, 559192466973 no botão; trocar o bairro &quot;Nazaré&quot; por &quot;Umarizal&quot; nos cadastros de terceiros.', 'Dezembro 2026')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <!-- Mês 2: Janeiro 2027 -->
+                    <div class="gantt-cell topic-cell highlight-contratar">
+                        <span>Configurar Belle CRM</span>
+                        <span class="badge-contratar">A contratar</span>
+                    </div>
+                    <div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar bar-contratar" onclick="openModal('Configurar Belle CRM (A contratar)', 'Agência: ligar o lembrete de 24 h, o lembrete de 2 h e a confirmação de agendamento com botões; criar os funis Novos clientes e Base com campos, tags e estrelas do Manual de implementação; tornar obrigatórios os campos de origem do lead e de procedimento de interesse; arquivar o funil de teste que está ativo hoje; enviar um lead e um paciente de teste e conferir origem, etapa e lembrete.', 'Janeiro 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <div class="gantt-cell topic-cell">Preparar rastreio</div>
+                    <div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Preparar rastreio', 'Agência: pedir ao Kauan acesso ao &quot;Pixel Virtuosa Belém&quot;; ativar a API de Conversões para o WhatsApp com eventos de agendamento e compra; enviar um evento de teste e conferir no Gerenciador.', 'Janeiro 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <div class="gantt-cell topic-cell">Validar dados pendentes</div>
+                    <div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Validar dados pendentes', 'Cliente: preencher o ticket médio real e conferir a meta de R$ 200 mil na planilha de funil reverso.', 'Janeiro 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <div class="gantt-cell topic-cell">Recuperar conta do Google</div>
+                    <div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Recuperar conta do Google', 'Agência: recuperar a conta Google &quot;virtuosa Belém 1&quot; até 08/01 ou criar uma conta nova do Google Ads; com a ficha liberada, trocar a categoria &quot;Centro de saúde e beleza&quot; por &quot;Clínica de estética&quot;, cadastrar o site e o WhatsApp definidos e conferir o endereço Tv. Alm. Wandenkolk, 1020 - Umarizal, Belém. Cliente: dar acesso à conta e confirmar a recuperação no e-mail.', 'Janeiro 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <div class="gantt-cell topic-cell">Contratar WhatsApp Oficial</div>
+                    <div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Contratar WhatsApp Oficial', 'Cliente: contratar no Belle as licenças de WhatsApp Oficial e de IA de Atendimento e passar o número comercial definido para a API oficial da Meta. Agência: conectar o número e o Instagram ao BelleChat; limpar a fila antiga de envios; enviar uma mensagem de teste e conferir a conversa registrada na ficha da cliente.', 'Janeiro 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <div class="gantt-cell topic-cell">Contratar atendente de leads</div>
+                    <div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Contratar atendente de leads', 'Cliente: escrever a vaga com experiência no online, domínio de planilha, resposta em tempo integral a leads de anúncio no WhatsApp, no Instagram e no Facebook, captação, parcerias com empresas, órgãos públicos e eventos e registro rigoroso de cada lead; definir quem segura o celular de leads até a contratação; incluir a Drielle nas entrevistas e num teste prático de três leads simulados; contratar a pessoa.', 'Janeiro 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <div class="gantt-cell topic-cell">Alinhar gestão comercial</div>
+                    <div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Alinhar gestão comercial', 'Cliente: fazer a reunião de alinhamento com Caren, Thaís e Drielle sobre cadeiras, autonomia da Drielle por escrito, meta e bonificação; aprovar a regra de só subir a verba depois de duas semanas seguidas com comparecimento acima de 30%; iniciar o placar do dia e a reunião comercial de 45 minutos toda segunda, com meta da semana, realizado, gargalo e uma ação por pessoa. Agência: levar a planilha de funil reverso atualizada à reunião de alinhamento.', 'Janeiro 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <div class="gantt-cell topic-cell">Relançar campanhas Meta</div>
+                    <div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Relançar campanhas Meta', 'Agência: subir a partir de 04/01 campanhas de facial não invasivo (laser CO2, microfocado e limpeza de pele) levando à LP com formulário; virar para o corporal de Carnaval entre 10 e 15/01, com Velaryan e glúteo conforme a resposta do jurídico; assumir a conta em 16/01 com uma campanha de conversão por WhatsApp, conjuntos corporal e remarketing, Belém e Ananindeua, mulheres de 30 a 55 anos, sem Audience Network, semelhante de 1% da lista de clientes e verba de R$ 4.000 por mês.', 'Janeiro 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <!-- Mês 3: Fevereiro 2027 -->
+                    <div class="gantt-cell topic-cell">Lançar Google Search</div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Lançar Google Search', 'Agência: publicar a landing page do corporal com faixa de parcela, avaliações, UTMs e GA4; criar grupos para lipo sem corte, velaryan, criofrequência e criolipólise preço em Belém e Ananindeua, clínica de estética perto de mim só no raio da clínica e uma campanha de marca para virtuosa estética; incluir as negativas curso, grátis, gratuito, emprego, vaga, SUS, cirurgia, lipoaspiração, harmonização, botox e depilação;', 'Fevereiro 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <div class="gantt-cell topic-cell">Ligar IA de atendimento</div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Ligar IA de atendimento', 'Agência: configurar a IA de Atendimento do Belle com o briefing da clínica; testar com um número interno; ligar no WhatsApp Oficial e no Instagram com transferência para a atendente; conferir cinco conversas de teste. Cliente: aprovar as respostas antes de ligar.', 'Fevereiro 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <div class="gantt-cell topic-cell">Reativar base no Belle</div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Reativar base no Belle', 'Agência: montar a régua de recontato por procedimento de ticket alto (botox e microfocado feitos há cerca de um ano, interesse em harmonização de glúteo e orçamentos de avaliação sem compra); criar as listas por interesse das 5.674 avaliações não convertidas e dos 1.066 inativos; ligar em 27/02 o remarketing na Meta para quem conversou e não agendou, viu 50% dos vídeos ou interagiu nos últimos 30 dias.', 'Fevereiro 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <!-- Mês 4: Março 2027 -->
+                    <div class="gantt-cell topic-cell">Ligar jornadas automáticas</div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Ligar jornadas automáticas', 'Agência: ligar no Belle as jornadas de inativos, novos clientes, promotoras e indicação; revisar estrelas, textos e respostas às objeções com os motivos de perda registrados desde janeiro. Cliente: Drielle validar os textos revisados.', 'Março 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <div class="gantt-cell topic-cell">Avaliar harmonização íntima</div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Avaliar harmonização íntima', 'Agência: medir no Planejador do Google a busca por harmonização íntima em Belém e checar as políticas do Google e da Meta; se o anúncio não for viável, desenhar uma régua discreta para a base. Cliente: decidir o caminho.', 'Março 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <div class="gantt-cell topic-cell">Revisar funil reverso</div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Revisar funil reverso', 'Cliente: revisar com Caren e Thaís as taxas reais de resposta, agendamento, comparecimento e fechamento; recalcular leads e avaliações por dia para a meta de R$ 200 mil; confirmar com a Drielle a capacidade de avaliações por dia; decidir sobre a segunda consultora; validar o teto inicial de R$ 400 por cliente nova. Agência: levar os números do Belle e das campanhas.', 'Março 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <!-- Mês 5: Abril 2027 -->
+                    <div class="gantt-cell topic-cell">Preparar Dia das Mães</div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Preparar Dia das Mães', 'Agência: criar a oferta de vale-presente com plano e parcela; produzir cards prontos para a atendente enviar na conversa; programar remarketing para a base no Belle e na Meta. Cliente: aprovar a oferta antes de maio.', 'Abril 2027')"></div></div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                    <!-- Mês 6: Maio 2027 -->
+                    <div class="gantt-cell topic-cell">Preparar campanhas de verão</div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Preparar campanhas de verão', 'Agência: produzir criativos do plano corporal com Velaryan e criolipólise e antes e depois autorizados de Belém.', 'Maio 2027')"></div></div>
+                    <div class="gantt-cell"></div>
+
+                    <!-- Mês 7: Junho 2027 -->
+                    <div class="gantt-cell topic-cell">Escalar corporal de verão</div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Escalar corporal de verão', 'Agência: redistribuir a verba entre Meta e Google só para os canais dentro do teto de custo por cliente nova; rodar remarketing para quem avaliou e não fechou; ligar a régua da base com a oferta de verão no Belle.', 'Junho 2027')"></div></div>
+
+                    <div class="gantt-cell topic-cell">Replanejar segundo semestre</div>
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Replanejar segundo semestre', 'Agência: levar a leitura de janeiro a junho (leads, agendamentos, comparecimento, vendas novas, receita da base e custo por cliente nova) contra a meta de R$ 200 mil; revisar funil reverso, roadmap e cadeiras do comercial. Cliente: decidir verba, segunda consultora e novas jornadas; aprovar o plano do segundo semestre.', 'Junho 2027')"></div></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SESSÃO 9: ACESSO ÀS GRAVAÇÕES, APRESENTAÇÕES E MATERIAIS GRÁFICOS (FUNDO BRANCO)
+         ========================================================= -->
+    <section class="w-full lg:h-screen lg:max-h-screen lg:overflow-hidden flex items-center bg-white py-16 lg:py-10 border-b border-neutral-200">
+        <div class="w-full max-w-5xl mx-auto px-6 sm:px-12">
+            <div class="bg-[#F4F4F4] rounded-3xl p-12 sm:p-16 lg:p-20 border border-neutral-200 shadow-sm text-center flex flex-col items-center">
+                <div class="w-16 h-16 rounded-2xl bg-[#FF008C] text-white flex items-center justify-center text-2xl mb-8 shadow-lg shadow-[#FF008C]/30">
+                    <i class="fa-brands fa-google-drive"></i>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-900 leading-snug max-w-3xl mb-12">
+                    Acesse aqui as gravações, apresentações e materiais gráficos desta consultoria:
+                </h2>
+
+                <a
+                    href="https://drive.google.com/drive/folders/1Qitu1bz2HZ2bEGI0Z3A1NXIgDC63czy-"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-3.5 px-10 py-5 rounded-2xl bg-[#FF008C] hover:bg-[#c2006a] text-white font-extrabold text-base sm:text-lg shadow-xl shadow-[#FF008C]/25 hover:scale-105 transition-all duration-200"
+                >
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                    <span>Clique para acessar</span>
+                    <i class="fa-solid fa-up-right-from-square text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SESSÃO 10: AGRADECIMENTO FINAL (FUNDO NEUTRO PRETO)
+         ========================================================= -->
+    <section class="w-full lg:h-screen lg:max-h-screen lg:overflow-hidden flex items-center bg-neutral-950 text-white py-16 lg:py-10 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,0,140,0.15)_0%,transparent_65%)] pointer-events-none"></div>
+
+        <div class="w-full max-w-5xl mx-auto px-6 sm:px-12 text-center relative z-10">
+            <div class="w-16 h-16 rounded-2xl bg-[#FF008C]/15 border border-[#FF008C]/40 text-[#FF008C] flex items-center justify-center text-2xl mx-auto mb-10">
+                <i class="fa-solid fa-handshake-simple"></i>
+            </div>
+
+            <p class="text-lg sm:text-2xl font-extrabold uppercase tracking-[0.25em] text-[#FF008C] mb-4">
+                OBRIGADO POR
+            </p>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
+                ABRIR AS PORTAS PARA A V4 COMPANY
+            </h2>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         RODAPÉ COM FUNDO VERMELHO #E50914 E ASSINATURA "Produzido por:" + LOGO AO LADO
+         ========================================================= -->
+    <footer class="w-full bg-[#E50914] text-white py-10 px-6 sm:px-12 shadow-inner">
+        <div class="w-full max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-center gap-5">
+            <span class="text-base sm:text-lg font-bold tracking-wide text-white">
+                Produzido por:
+            </span>
+            <img
+                src="https://i.imgur.com/SU08Zb0.png"
+                referrerpolicy="no-referrer"
+                alt="V4 Silva Anchieta & Co"
+                class="h-9 sm:h-11 w-auto object-contain"
+                onerror="handleImgurFallback(this, 'SU08Zb0', 'V4+Silva+Anchieta+%26+Co')"
+            >
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODAL DO GRÁFICO DE GANTT
+         ========================================================= -->
+    <div class="modal-overlay" id="actionModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="forceCloseModal()">&times;</span>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="modal-desc" id="modalDesc"></div>
+            <div class="modal-meta" id="modalMeta">
+                <i class="fa-regular fa-calendar-check"></i>
+                <span id="modalMetaText"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL LIGHTBOX PARA AMPLIAR IMAGENS DOS ARTEFATOS (SEM TEXTO EXTRA)
+         ========================================================= -->
+    <div class="modal-overlay" id="imageModal" onclick="closeImagePreview(event)">
+        <div class="relative max-w-4xl w-full bg-neutral-900 rounded-3xl p-4 sm:p-6 shadow-2xl border border-neutral-700" onclick="event.stopPropagation()">
+            <div class="flex justify-end pb-2">
+                <button onclick="forceCloseImagePreview()" class="text-neutral-400 hover:text-white text-3xl leading-none px-2">&times;</button>
+            </div>
+            <div class="w-full max-h-[78vh] overflow-auto flex items-center justify-center bg-black/40 rounded-2xl p-3">
+                <img id="imageModalSrc" src="" referrerpolicy="no-referrer" alt="" class="max-h-[72vh] w-auto object-contain rounded-xl">
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         SCRIPTS: FALLBACK DE IMAGENS, CONTRASTE INTELIGENTE, ANIMAÇÃO HERO E GANTT
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           1. TRATAMENTO ROBUSTO DE IMAGENS DO IMGUR
+           --------------------------------------------------------- */
+        function handleImgurFallback(imgElement, imgurId, placeholderLabel) {
+            const step = parseInt(imgElement.dataset.fallbackStep || '0', 10);
+            if (step === 0) {
+                imgElement.dataset.fallbackStep = '1';
+                imgElement.src = 'https://i.imgur.com/' + imgurId + '.jpg';
+            } else if (step === 1) {
+                imgElement.dataset.fallbackStep = '2';
+                imgElement.src = 'https://i.imgur.com/' + imgurId + '.jpeg';
+            } else {
+                imgElement.onerror = null;
+                imgElement.src = 'https://placehold.co/640x400/F4F4F4/FF008C?text=' + placeholderLabel;
+            }
+        }
+
+        /* ---------------------------------------------------------
+           2. ANIMAÇÃO DE REDE NO FUNDO DA HEADLINE (CÓDIGO INTEGRAL ADAPTADO À SESSÃO HERO)
+           --------------------------------------------------------- */
+        const coresDasBolinhas = ['#F4F4F4'];
+        const corDasLinhas = '#F4F4F4';
+
+        const heroSection = document.getElementById('hero-section');
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resizeHeroCanvas() {
+            width = canvas.width = heroSection.clientWidth || window.innerWidth;
+            height = canvas.height = heroSection.clientHeight || window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 1.5;
+                this.vy = (Math.random() - 0.5) * 1.5;
+                this.size = Math.random() * 3 + 1;
+                this.color = coresDasBolinhas[Math.floor(Math.random() * coresDasBolinhas.length)];
+                this.alpha = Math.random() * 0.5 + 0.15;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Faz as partículas rebaterem nas bordas da tela
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.alpha;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = width > 768 ? 150 : 60;
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateHero() {
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+
+                // Lógica que desenha as conexões quando as partículas se aproximam
+                for (let j = index + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dx = p.x - p2.x;
+                    const dy = p.y - p2.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = corDasLinhas;
+                        ctx.globalAlpha = 1 - (distance / 150);
+                        ctx.lineWidth = 0.6;
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            });
+
+            requestAnimationFrame(animateHero);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeHeroCanvas();
+            initParticles();
+        });
+
+        /* ---------------------------------------------------------
+           5. FUNÇÕES DO MODAL DO GRÁFICO DE GANTT E LIGHTBOX DE IMAGENS
+           --------------------------------------------------------- */
+        const modal = document.getElementById('actionModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalMetaText = document.getElementById('modalMetaText');
+
+        function openModal(title, description, period) {
+            modalTitle.textContent = title;
+            modalDesc.textContent = description;
+            modalMetaText.textContent = 'Período estimado: ' + period;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (event.target === modal) {
+                forceCloseModal();
+            }
+        }
+
+        function forceCloseModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Lightbox dos Artefatos
+        const imageModal = document.getElementById('imageModal');
+        const imageModalSrc = document.getElementById('imageModalSrc');
+
+        function openImagePreview(src) {
+            imageModalSrc.src = src;
+            imageModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImagePreview(event) {
+            if (event.target === imageModal) {
+                forceCloseImagePreview();
+            }
+        }
+
+        function forceCloseImagePreview() {
+            imageModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                forceCloseModal();
+                forceCloseImagePreview();
+            }
+        });
+
+        /* ---------------------------------------------------------
+           6. INICIALIZAÇÃO SEGURA NO CARREGAMENTO DA PÁGINA
+           --------------------------------------------------------- */
+        window.onload = function () {
+            resizeHeroCanvas();
+            initParticles();
+            animateHero();
+        };
+    </script>
+</body>
+</html>
