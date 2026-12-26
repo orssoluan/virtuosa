@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico Comercial · Virtuosa Estética Belém</title>
+<meta name="claude:search" content="Apresentação em página corrida do diagnóstico comercial de uma clínica de estética. Mostra o funil de vendas, os números da meta, como o comercial funciona hoje, o CRM, os pontos vulneráveis, o modelo proposto e o plano de ação. Visual rosa e branco da marca, com navegação por seções, como um relatório executivo em formato de apresentação.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--rosa:#FF008C;--rosa2:#D10074;--ink:#27242D;--soft:#FFF2F8;--line:#F6CFE3;--mute:#5d5866}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 'Open Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--rosa2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.js .rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<style>
+.hero{background:var(--rosa);color:#fff;padding:72px 0 80px;position:relative;overflow:hidden}
+
+.hero{min-height:92vh;display:flex;align-items:center}.hero .wrap{width:100%;text-align:center;position:relative;z-index:1}
+.hero img{width:190px;margin-bottom:36px}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:600;max-width:900px;margin:0 auto}
+.hero .by{margin-top:18px;font-size:15px;opacity:.92}
+.funil{background:#fff;color:var(--ink);border-radius:22px;padding:28px 28px 20px;box-shadow:0 24px 60px rgba(120,0,60,.25)}
+.funil h3{font-size:15px;color:var(--rosa2);margin-bottom:16px;font-weight:700}
+.fr{margin-bottom:16px}.fl{display:flex;align-items:baseline;gap:10px}.fl b{font:700 30px Montserrat,sans-serif;color:var(--rosa)}.fl span{font-weight:600}
+.fb{height:12px;background:var(--soft);border-radius:8px;overflow:hidden;margin:6px 0 2px}.fb i{display:block;height:100%;background:var(--rosa);border-radius:8px}
+.fr small{color:var(--mute);font-size:13px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero::after{display:none}}
+</style>
+<section class="hero"><div class="wrap"><img src="data:image/png;base64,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" alt="Virtuosa"><h1>Diagnóstico Comercial · Virtuosa Estética Belém</h1></div></section>
+<style>
+.sum{padding:56px 0;background:#fff}
+.sum h2{font-size:clamp(28px,4vw,38px);color:var(--rosa);margin-bottom:16px}
+.sum ol{columns:2 300px;column-gap:40px;padding-left:22px}.sum li{break-inside:avoid;margin-bottom:8px;font-weight:600}
+.band{padding:72px 0;background:#fff}.band.alt{background:var(--soft)}
+.band.dark{background:var(--ink);color:#f4eef3}.band.dark h2,.band.dark h3{color:#fff}.band.dark strong{color:#fff}
+.band.dark td{border-color:#4a4552}.band.dark tr:nth-child(even) td{background:#2f2b36}
+.band h2{font-size:clamp(30px,4.4vw,44px);font-weight:600;color:var(--rosa);margin-bottom:28px;max-width:900px}
+.band.dark h2{color:var(--rosa)}
+.band h3{font-size:21px;font-weight:600;margin:40px 0 14px}
+.band p,.band li{max-width:78ch}
+.band ul,.band ol{padding-left:22px}.band li{margin-bottom:10px}.band li::marker{color:var(--rosa)}
+strong{color:var(--ink)}
+.tw{overflow-x:auto;margin:18px 0 26px;border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+th{background:var(--rosa);color:#fff;font:600 14px Montserrat,sans-serif;text-align:left;padding:12px 14px}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,0,140,.04)}
+.tag{display:inline-block;font:700 12px Montserrat,sans-serif;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.g3{background:var(--rosa);color:#fff}.g2{background:#ffd0e8;color:#8a003f}.g1{background:#efe9f2;color:var(--ink)}
+.fim{background:var(--rosa);padding:96px 0;text-align:center}.fim img{width:min(280px,60vw)}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}.band{padding:52px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--rosa2)}.stack td:empty{display:none}}
+</style>
+<section class="sum"><div class="wrap"><h2>Sumário</h2><p>Relatório para a diretoria: os problemas, as oportunidades e as decisões para bater a meta. Fazem parte desta entrega o <a href="https://claude.ai/artifact/TXpRoRtgmgXFHPycTCNFLy" target="_blank" rel="noopener">Manual de implementação do CRM Belle</a>, o <a href="https://claude.ai/artifact/NgNapcZacAVp6r3GghKYni" target="_blank" rel="noopener">Playbook Comercial</a> e a planilha <a href="https://docs.google.com/spreadsheets/d/1H0X5Vx-c1yude3luH_v7a7-ZpQr1nX2YuFF6hu8B7XM/edit" target="_blank" rel="noopener">Funil reverso</a>.</p>
+<ol>
+<li><a href="#resumo-executivo">Resumo executivo</a></li>
+<li><a href="#os-numeros-o-funil-de-hoje-e-o-que-a-met">Os números: o funil de hoje e o que a meta de R$ 200 mil exige</a></li>
+<li><a href="#como-o-comercial-funciona-hoje">Como o comercial funciona hoje</a></li>
+<li><a href="#tecnologia-o-belle-esta-contratado-mas-d">Tecnologia: o Belle está contratado, mas desligado</a></li>
+<li><a href="#o-que-as-unidades-que-mais-vendem-fazem">O que as unidades que mais vendem fazem diferente</a></li>
+<li><a href="#pontos-vulneraveis">Pontos vulneráveis</a></li>
+<li><a href="#o-modelo-proposto">O modelo proposto</a></li>
+<li><a href="#plano-de-acao-e-decisoes-da-gestao">Plano de ação e decisões da gestão</a></li>
+</ol></div></section>
+<section id="resumo-executivo" class="band "><div class="wrap"><h2>1. Resumo executivo</h2><p>A Virtuosa Belém não tem problema de fechamento: o que está quebrado é o caminho entre o anúncio e a cadeira de avaliação. Em outubro de 2026 foram 672 leads, 50 avaliações agendadas, 2 comparecimentos e nenhuma venda para cliente nova.</p>
+<p>Na nossa leitura, o gargalo está em três frentes. Elas se reforçam, mas têm pesos diferentes, e a ordem importa.</p>
+<h3>Estrutura de time</h3>
+<ul>
+<li><strong>Ninguém é dono do lead.</strong> Não há uma pessoa dedicada a responder anúncio, Instagram e follow-up. O celular de leads fica com uma recepcionista que também apoia avaliações e treina as duas recepcionistas novas. No teste de cliente oculto, Belém foi a única unidade que não respondeu.</li>
+<li><strong>A venda depende de uma pessoa só.</strong> A consultora comercial fecha bem, mas também faz a re-chamada da base de clientes, o planejamento de promoções, a arte do mural e resolve problemas de clientes. O tempo gasto nisso sai da avaliação e do fechamento.</li>
+<li><strong>As funções se misturam.</strong> A recepção atende lead, a consultora faz marketing e a social media só produz arte. Ninguém responde pela etapa inteira, do primeiro contato até a cadeira.</li>
+</ul>
+<h3>Tecnologia</h3>
+<ul>
+<li><strong>O CRM não está em uso.</strong> O Belle CRM tem um único funil, “Teste V4 Company”, com 18.950 contatos parados em “Novo Contato” e zero em atendimento, agendado, comparecimento, venda ou perdido.</li>
+<li><strong>O WhatsApp está fora do sistema.</strong> O canal está desconectado, sem licença de WhatsApp Oficial, e a IA de atendimento foi criada mas não está ligada a nenhum canal. A conversa acontece no celular e não fica registrada.</li>
+<li><strong>Nada é lembrado nem confirmado automaticamente.</strong> As jornadas automáticas, os lembretes de 24 h e 2 h e a confirmação de agendamento estão desligados.</li>
+<li><strong>Há dinheiro parado na base.</strong> São 5.674 avaliações não convertidas (29,9% da base) e 1.066 clientes inativos, sem nenhuma régua rodando.</li>
+</ul>
+<h3>Gestão comercial</h3>
+<ul>
+<li><strong>Não há rotina comercial.</strong> Não existe reunião fixa, placar diário nem acompanhamento por etapa. O problema só aparece no fim do mês, quando não dá mais para corrigir.</li>
+<li><strong>A meta não está quebrada.</strong> Os R$ 200 mil não estão traduzidos em leads respondidos, avaliações agendadas, comparecimentos e fechamentos por pessoa e por dia. A seção 2 faz essa conta.</li>
+<li><strong>As decisões demoram.</strong> Promoções e peças passam por validações que atrasam a ida ao mercado.</li>
+<li><strong>Meta e remuneração foram desenhadas para outra estrutura.</strong> A unidade já faturou R$ 300 mil num mês, mas com duas consultoras, uma pessoa no online e uma gestora ao lado do time. A cobrança atual é a mesma daquela época, sem a estrutura que existia.</li>
+</ul>
+<h3>Por onde começar: pessoas e rotinas</h3>
+<p>As ações começam pelas pessoas e pelas rotinas, e só depois pela ferramenta. O Belle já está pago e tem quase tudo o que a unidade precisa, mas sistema sem dono e sem cobrança continua desligado, como está hoje.</p>
+<ol>
+<li><strong>Pessoas:</strong> definir já um dono para o celular de leads, contratar a pessoa de atendimento online com a Drielle participando da seleção e do treinamento, e colocar a Drielle como líder do processo comercial.</li>
+<li><strong>Rotinas:</strong> placar do dia, reunião comercial semanal com a gestão e meta quebrada por cadeira, para que cobrar e acompanhar faça parte da semana.</li>
+<li><strong>Tecnologia a serviço da rotina:</strong> configurar o Belle (WhatsApp Oficial, funis, lembretes, IA e cadências) para registrar e medir o que a rotina cobra.</li>
+</ol></div></section><section id="os-numeros-o-funil-de-hoje-e-o-que-a-met" class="band alt"><div class="wrap"><h2>2. Os números: o funil de hoje e o que a meta de R$ 200 mil exige</h2><h3>O funil de hoje</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Outubro de 2026</th>
+<th>Onde vaza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leads (anúncio, WhatsApp, Instagram)</td>
+<td>672</td>
+<td>Volume não é o problema: são 60 a 80 por dia</td>
+</tr>
+<tr>
+<td>Avaliação agendada</td>
+<td>50 (7,4% dos leads)</td>
+<td>Sem dono do lead e sem follow-up com etapas</td>
+</tr>
+<tr>
+<td>Compareceu</td>
+<td>2 (4% das agendadas)</td>
+<td>Lembretes e confirmação desligados</td>
+</tr>
+<tr>
+<td>Venda para cliente nova</td>
+<td>0</td>
+<td>Sem cadeira cheia, a consultora não tem o que fechar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fonte: números passados pela gestão no kickoff, outubro de 2026. Volume diário: gestão (26/11) e consultoria de campo da rede (23/11). Custo por lead: R$ 4,00 no Meta Ads, de 10/11 a 09/12/2026 (R$ 1.757 para 439 contatos).</p>
+<h3>A meta quebrada de trás para a frente</h3>
+<p>Fizemos o funil reverso: partimos da meta e voltamos etapa por etapa até o número de leads e de avaliações que cada dia precisa ter. A conta está na planilha <a href="https://docs.google.com/spreadsheets/d/1H0X5Vx-c1yude3luH_v7a7-ZpQr1nX2YuFF6hu8B7XM/edit" target="_blank" rel="noopener">Funil reverso · Virtuosa Estética Belém</a>, que a gestão passa a usar todo mês.</p>
+<p>Premissas usadas: 75% da meta vindo de clientes novas e 25% da base (em novembro a re-chamada manual trouxe cerca de R$ 97 mil); taxas-meta de 95% de leads respondidos no prazo, 50% qualificados, 50% agendados, 60% de comparecimento e 35% de fechamento. <strong>O ticket médio ainda é uma simulação</strong> e precisa ser trocado pelo número real do Belle.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Ticket médio (simulação)</th>
+<th>R$ 1.500</th>
+<th>R$ 2.500</th>
+<th>R$ 4.000</th>
+<th>R$ 6.000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vendas de clientes novas no mês</td>
+<td>100</td>
+<td>60</td>
+<td>38</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Avaliações realizadas por dia (novas)</td>
+<td>11,9</td>
+<td>7,2</td>
+<td>4,5</td>
+<td>3,0</td>
+</tr>
+<tr>
+<td>Leads necessários por dia</td>
+<td>84</td>
+<td>50</td>
+<td>32</td>
+<td>21</td>
+</tr>
+<tr>
+<td>Investimento em mídia no mês</td>
+<td>R$ 8,0 mil</td>
+<td>R$ 4,8 mil</td>
+<td>R$ 3,1 mil</td>
+<td>R$ 2,0 mil</td>
+</tr>
+<tr>
+<td>Consultoras necessárias (novas + base)</td>
+<td>1,8</td>
+<td>1,2</td>
+<td>0,8</td>
+<td>0,6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cálculo: planilha de funil reverso, com CPL de R$ 4,00 e capacidade de 8 avaliações por consultora por dia (premissa a confirmar com a Drielle).</p>
+<h3>O que a conta mostra</h3>
+<ul>
+<li><strong>Com as taxas de hoje, a meta não fecha em nenhum volume de leads.</strong> Com 4% de comparecimento e nenhum fechamento de cliente nova em outubro, mais anúncio só gera mais lead sem resposta.</li>
+<li><strong>Com o funil funcionando, o volume atual já basta.</strong> No ticket de R$ 2.500 seriam cerca de 50 leads por dia, e a unidade já recebe de 60 a 80.</li>
+<li><strong>A Drielle sozinha fica no limite.</strong> No ticket de R$ 2.500, a conta pede 1,2 consultora: cerca de 9 avaliações por dia, somando novas e base. Com ticket a partir de R$ 3.000, uma consultora dá conta. Abaixo disso, ou se a meta subir, entra a segunda pessoa avaliando, como na estrutura que já levou a unidade a R$ 300 mil num mês.</li>
+<li><strong>Vender protocolo muda o esforço.</strong> Cada R$ 1.000 a mais no ticket médio reduz de forma relevante o número de leads e de avaliações por dia. Por isso a oferta de protocolo e as formas de pagamento entram no playbook.</li>
+</ul></div></section><section id="como-o-comercial-funciona-hoje" class="band "><div class="wrap"><h2>3. Como o comercial funciona hoje</h2><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Pessoa</th>
+<th>Função no papel</th>
+<th>O que acaba fazendo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caren</td>
+<td>Diretora operacional e comercial</td>
+<td>Valida promoções, preços e peças; referência da rede para a unidade</td>
+</tr>
+<tr>
+<td>Thaís</td>
+<td>Administrativo e financeiro</td>
+<td>Remuneração, premiações e contas</td>
+</tr>
+<tr>
+<td>Drielle</td>
+<td>Consultora e supervisora comercial</td>
+<td>Avaliação e fechamento, re-chamada da base, plano mensal de promoções, arte e mural, problemas de clientes</td>
+</tr>
+<tr>
+<td>Brenda</td>
+<td>Recepção</td>
+<td>Celular de leads, apoia avaliações e treina as recepcionistas novas</td>
+</tr>
+<tr>
+<td>Duas recepcionistas novas (dez/26)</td>
+<td>Recepção</td>
+<td>Em treinamento</td>
+</tr>
+<tr>
+<td>Arielly</td>
+<td>Social media</td>
+<td>Só arte e post; não responde direct nem faz captação</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A rotina, na prática</strong></p>
+<ul>
+<li>O plano mensal de promoções vem sugerido pela franqueadora. Belém adapta à sazonalidade e manda para a consultora de campo revisar. Cada peça passa pela validação da diretoria, e esse vai e volta atrasa a publicação.</li>
+<li>A base de clientes é trabalhada com filtro por ticket alto: botox de um ano atrás, microfocado, glúteo de R$ 5 a 10 mil. O contato é manual, um a um, no WhatsApp.</li>
+<li>O robô de disparo está parado desde que a pessoa do atendimento online saiu. Disparo em massa pelo número comum bloqueia o WhatsApp por 24 horas, e a migração para a API oficial da Meta não foi concluída.</li>
+<li>Os leads de anúncio são respondidos quando dá, mas não são registrados, filtrados nem separados por interesse para uma nova abordagem depois.</li>
+<li>Não há reunião fixa de comercial nem meta diária por pessoa.</li>
+</ul>
+<p><strong>O que já funcionou nesta mesma unidade</strong></p>
+<p>Na gestão anterior, Belém tinha duas consultoras, uma pessoa dedicada ao online e uma gestora ao lado do time. Essa gestora montava as listas, disparava pelo robô, fazia avaliações e conduzia reuniões frequentes, com funções bem separadas. Com essa estrutura, a unidade chegou a faturar R$ 300 mil em um mês.</p></div></section><section id="tecnologia-o-belle-esta-contratado-mas-d" class="band alt"><div class="wrap"><h2>4. Tecnologia: o Belle está contratado, mas desligado</h2><p>Olhamos a conta do Belle da unidade em 21/12/2026, só para leitura, sem alterar nada.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Área do Belle</th>
+<th>Como está</th>
+<th>O que isso causa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Funil de vendas (CRM)</td>
+<td>Um único funil, “Teste V4 Company”, com 18.950 contatos parados em “Novo Contato”</td>
+<td>Não se sabe quantos leads foram atendidos, agendados ou perdidos, nem por quê</td>
+</tr>
+<tr>
+<td>WhatsApp</td>
+<td>Canal desconectado desde 12/11/2026; nenhuma licença de WhatsApp Oficial</td>
+<td>A conversa não entra no CRM; o time trabalha no celular, fora do sistema</td>
+</tr>
+<tr>
+<td>IA de atendimento</td>
+<td>Criada em 12/11/2026, ligada a nenhum canal</td>
+<td>A triagem automática que outras unidades usam não está rodando</td>
+</tr>
+<tr>
+<td>Automações</td>
+<td>As 11 jornadas padrão estão desligadas</td>
+<td>Nada acontece sozinho depois do primeiro contato</td>
+</tr>
+<tr>
+<td>Lembretes e confirmação</td>
+<td>Lembrete de 24 h, de 2 h e confirmação de agendamento desmarcados</td>
+<td>Ajuda a explicar 48 faltas em 50 avaliações agendadas</td>
+</tr>
+</tbody>
+</table></div>
+<h3>A oportunidade parada na base</h3>
+<ul>
+<li><strong>5.674 avaliações não convertidas</strong>, 29,9% da base (lista padrão do Belle, 21/12/2026): pessoas que já vieram à clínica, conhecem a equipe e não fecharam.</li>
+<li><strong>1.066 clientes inativos</strong> (mesma fonte e data).</li>
+<li>A base responde: cerca de R$ 97 mil em novembro só com re-chamada manual. Com lista, cadência e registro, esse trabalho deixa de depender da memória de uma pessoa. No ritmo previsto na planilha, essas listas sustentam cerca de 7 meses de re-chamada.</li>
+</ul>
+<h3>O que o Belle já resolve</h3>
+<p>Pelas notas de versão do próprio Belle, o WhatsApp Oficial funciona no BelleChat desde 03/11/2026 e o Instagram pode ser conectado desde 09/11/2026. Funil com etapas, IA, automações, lembretes com botão de confirmação e listas já estão no sistema. Falta contratar as licenças de WhatsApp Oficial e de IA e configurar. O passo a passo está no Manual de implementação.</p>
+<p><strong>Conclusão:</strong> a ferramenta não é o gargalo. O sistema que a rede exige já está pago, mas não foi configurado nem tem um responsável por operá-lo todo dia.</p></div></section><section id="o-que-as-unidades-que-mais-vendem-fazem" class="band "><div class="wrap"><h2>5. O que as unidades que mais vendem fazem diferente</h2><p>Referências da rede apontadas pela consultoria de campo (23/11/2026): Sorocaba, Ijuí, Florianópolis Centro, Joinville Glória e Ribeirão Preto. Elas investem por volta de R$ 4 mil por mês em tráfego. O diferencial está no que acontece depois que o lead chega.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Prática</th>
+<th>Unidades referência</th>
+<th>Belém hoje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dono do lead</td>
+<td>Pessoa dedicada a responder e acompanhar</td>
+<td>Recepcionista que acumula outras funções</td>
+</tr>
+<tr>
+<td>Recontato</td>
+<td>No dia seguinte, com etapas de follow-up definidas</td>
+<td>Quando dá, sem etapas</td>
+</tr>
+<tr>
+<td>Captação no Instagram</td>
+<td>Diária: mensagem para novo seguidor, reação a story, convite para avaliação</td>
+<td>Não existe; direct fechado para quem não segue</td>
+</tr>
+<tr>
+<td>Gestão</td>
+<td>Na linha de frente, com rotina comercial</td>
+<td>Sem rotina fixa</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Teste de cliente oculto (14 e 15/12/2026)</h3>
+<p>A mesma mensagem (“vocês trabalham com vale-presente para o Natal?”) foi enviada no direct de quatro unidades às 17h30.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Unidade</th>
+<th>Tempo de resposta</th>
+<th>O que fez bem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ijuí</td>
+<td>38 min</td>
+<td>Chamou pelo nome, perguntou o valor e o procedimento, ofereceu a promoção do mês com preço e parcelamento, propôs preparar o cartão-presente e mandou a arte da oferta</td>
+</tr>
+<tr>
+<td>Ribeirão Preto</td>
+<td>Mesmo dia</td>
+<td>A atendente se apresentou pelo nome e fez perguntas para entender o caso antes de falar de preço</td>
+</tr>
+<tr>
+<td>Sorocaba</td>
+<td>1h24</td>
+<td>Respondeu e pediu o WhatsApp para continuar</td>
+</tr>
+<tr>
+<td>Belém</td>
+<td>Sem resposta</td>
+<td>O Instagram avisou que a conta não aceita mensagens de quem não segue</td>
+</tr>
+</tbody>
+</table></div>
+<p>Essas respostas viraram parâmetro para os textos do Playbook comercial: nome de quem atende, pergunta antes de preço, oferta concreta quando existe promoção e uma pergunta no fim para manter a conversa andando.</p>
+<p>Evidências: prints E49 e E54 a E57 da coleta.</p></div></section><section id="pontos-vulneraveis" class="band dark"><div class="wrap"><h2>6. Pontos vulneráveis</h2><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>#</th>
+<th>Vulnerabilidade</th>
+<th>Frente</th>
+<th>Gravidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Nenhuma pessoa dedicada ao lead e ao online há cerca de dois meses, justamente no período de maior fluxo</td>
+<td>Estrutura de time</td>
+<td><span class="tag g3">Crítica</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lead não registrado: não há histórico, motivo de perda nem lista para nova abordagem</td>
+<td>Tecnologia</td>
+<td><span class="tag g3">Crítica</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Falta na avaliação: 48 de 50 agendadas não vieram, com lembrete e confirmação desligados</td>
+<td>Tecnologia</td>
+<td><span class="tag g3">Crítica</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Meta de R$ 200 mil sem quebra por etapa, por pessoa e por dia, e sem placar</td>
+<td>Gestão comercial</td>
+<td><span class="tag g3">Crítica</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Venda concentrada numa única pessoa, que também faz planejamento, arte, base e suporte</td>
+<td>Estrutura de time</td>
+<td><span class="tag g2">Alta</span></td>
+</tr>
+<tr>
+<td>6</td>
+<td>WhatsApp fora do sistema e sem API oficial: disparo em massa bloqueia o número e a conversa não fica no CRM</td>
+<td>Tecnologia</td>
+<td><span class="tag g2">Alta</span></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Gestão distante do dia a dia: sem reunião fixa nem acompanhamento semanal</td>
+<td>Gestão comercial</td>
+<td><span class="tag g2">Alta</span></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Meta e remuneração do comercial definidas para uma estrutura que não existe mais, sem critério conhecido pelo time</td>
+<td>Gestão comercial</td>
+<td><span class="tag g2">Alta</span></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Aprovação lenta de promoções e peças, que chegam atrasadas ao mercado</td>
+<td>Gestão comercial</td>
+<td><span class="tag g1">Média</span></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Base parada: 5.674 avaliações não convertidas e 1.066 inativos sem régua</td>
+<td>Tecnologia</td>
+<td><span class="tag g1">Média</span></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Instagram sem captação ativa e com direct fechado para quem não segue</td>
+<td>Estrutura de time</td>
+<td><span class="tag g1">Média</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>O risco de janeiro:</strong> as campanhas novas, com landing page e formulário de qualificação, começam em 04/01/2027. Se a cadeira de atendimento não estiver ocupada e treinada até lá, o investimento vai gerar mais leads sem resposta.</p></div></section><section id="o-modelo-proposto" class="band "><div class="wrap"><h2>7. O modelo proposto</h2><h3>Quatro cadeiras, cada uma com dono e meta</h3>
+<p><strong>Fluxo:</strong> anúncio, Instagram ou indicação → <strong>Atendimento online (SDR)</strong> responde, qualifica e agenda → <strong>Recepção</strong> confirma e recebe → <strong>Consultora</strong> avalia e fecha → <strong>Gestão</strong> acompanha os números e cobra a meta.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Cadeira</th>
+<th>Quem</th>
+<th>Missão</th>
+<th>Entrega por dia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gestão comercial</td>
+<td>Caren, com a Drielle como líder do processo</td>
+<td>Definir meta, acompanhar o placar, destravar aprovações e cobrar o combinado</td>
+<td>Placar conferido; decisões em até 24 h</td>
+</tr>
+<tr>
+<td>Líder e consultora comercial</td>
+<td>Drielle</td>
+<td>Avaliar e fechar, treinar o time, cuidar da base de ticket alto</td>
+<td>Avaliações e fechamentos; revisão das conversas do SDR</td>
+</tr>
+<tr>
+<td>Atendimento online (SDR)</td>
+<td>Pessoa nova, a contratar</td>
+<td>Responder todo lead, qualificar, agendar e fazer follow-up; captação ativa no Instagram</td>
+<td>Leads respondidos no prazo; agendamentos do dia</td>
+</tr>
+<tr>
+<td>Recepção</td>
+<td>Brenda e as duas recepcionistas novas</td>
+<td>Confirmar agenda, receber, reagendar faltas e registrar comparecimento</td>
+<td>Confirmações feitas; faltas reagendadas no mesmo dia</td>
+</tr>
+<tr>
+<td>Apoio de marketing</td>
+<td>Social media e V4</td>
+<td>Peças e promoções no prazo, textos-padrão atualizados</td>
+<td>Calendário cumprido</td>
+</tr>
+</tbody>
+</table></div>
+<p>A conta da seção 2 indica que, no ticket simulado de R$ 2.500, a Drielle fica no limite: são 1,2 consultora de avaliações por dia. A recomendação é começar pelo SDR e decidir a segunda consultora com o ticket médio real e as primeiras 4 semanas de dado.</p>
+<h3>Por que a Drielle precisa estar no centro</h3>
+<p>A Drielle é hoje o maior ativo comercial da unidade. Esteve entre as primeiras do ranking nacional da rede nos últimos anos, conhece a base, os protocolos de ticket alto e o processo que já levou Belém a R$ 300 mil em um mês. Sozinha ou sem acompanhamento, ela vira o gargalo.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Deixa de fazer</th>
+<th>Passa a fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arte e mural de promoções</td>
+<td>Validar a oferta e o texto; a peça fica com a social media</td>
+</tr>
+<tr>
+<td>Responder lead novo no celular</td>
+<td>Revisar diariamente as conversas e os agendamentos do SDR</td>
+</tr>
+<tr>
+<td>Montar listas à mão</td>
+<td>Receber as listas prontas do Belle e re-chamar os clientes de ticket alto</td>
+</tr>
+<tr>
+<td>Resolver tudo sozinha</td>
+<td>Liderar o processo comercial</td>
+</tr>
+</tbody>
+</table></div>
+<p>Na contratação do SDR, ela escreve o perfil da vaga com a gestão, entrevista as finalistas, aplica um teste prático (responder três leads simulados) e conduz o treinamento de duas semanas, com revisão diária das conversas nos primeiros 30 dias.</p>
+<h3>Gestão próxima: o que a diretoria garante</h3>
+<ul>
+<li><strong>Placar e reunião semanal:</strong> reunião comercial de 45 minutos toda segunda, com a planilha de funil reverso aberta: meta da semana, realizado, gargalo da vez e uma ação por pessoa.</li>
+<li><strong>Autonomia definida:</strong> o que a Drielle decide sozinha (oferta da semana dentro da tabela, ordem da base, escala do SDR) e o que precisa de aprovação.</li>
+<li><strong>Aprovação em 24 horas:</strong> peça sem resposta em 24 h segue na versão da Drielle.</li>
+<li><strong>Meta e bonificação revistas para a nova estrutura,</strong> com critérios conhecidos por todo o time comercial, incluindo premiações, antes do início das campanhas de janeiro.</li>
+</ul>
+<p>A gestão perto do time não é para fiscalizar: é para tirar o obstáculo no mesmo dia. Como cada cadeira opera está no Playbook comercial; como o Belle é configurado, no Manual de implementação.</p></div></section><section id="plano-de-acao-e-decisoes-da-gestao" class="band alt"><div class="wrap"><h2>8. Plano de ação e decisões da gestão</h2><h3>Decisões que só a diretoria pode tomar</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Decisão</th>
+<th>Por que importa</th>
+<th>Quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contratar a pessoa de atendimento online (SDR) e definir quem segura o celular de leads até lá</td>
+<td>Sem dono do lead, nenhuma outra ação se sustenta</td>
+<td>Antes de 04/01/2027</td>
+</tr>
+<tr>
+<td>Colocar a Drielle como líder do processo comercial, com autonomia escrita</td>
+<td>Protege a receita atual e acelera o treinamento</td>
+<td>Reunião de alinhamento</td>
+</tr>
+<tr>
+<td>Rever meta e bonificação para a nova estrutura</td>
+<td>A cobrança atual foi desenhada para um time que não existe mais</td>
+<td>Reunião de alinhamento</td>
+</tr>
+<tr>
+<td>Contratar as licenças de WhatsApp Oficial e IA no Belle</td>
+<td>Sem elas a conversa continua fora do sistema e o número corre risco de bloqueio</td>
+<td>Primeira semana de janeiro</td>
+</tr>
+<tr>
+<td>Fixar a reunião comercial semanal</td>
+<td>É onde a meta vira acompanhamento</td>
+<td>A partir da primeira segunda de janeiro</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Onda 1: a partir de 03/01/2027</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>#</th>
+<th>Ação</th>
+<th>Quem faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ligar lembrete de 24 h, lembrete de 2 h e confirmação de agendamento com botões no Belle</td>
+<td>Recepção, com apoio da V4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Contratar o WhatsApp Oficial no BelleChat, conectar o Instagram e limpar a fila antiga de envios</td>
+<td>Caren (contrato) e V4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Criar os funis Novos clientes e Base no Belle, com campos, tags e estrelas; arquivar o funil de teste</td>
+<td>V4, com aprovação da Caren</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Definir o dono do celular de leads até a contratação e abrir o direct para quem não segue</td>
+<td>Caren e Drielle</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Abrir a vaga de atendimento online com o perfil escrito pela Drielle</td>
+<td>Caren, Thaís e Drielle</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Reunião de alinhamento: cadeiras, autonomia da Drielle, meta e bonificação</td>
+<td>Caren, Thaís, Drielle e V4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Preencher o ticket médio real na planilha de funil reverso e fechar a meta por cadeira</td>
+<td>Thaís e V4</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Onda 2: janeiro de 2027</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>#</th>
+<th>Ação</th>
+<th>Quem faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>Selecionar e contratar o SDR com teste prático</td>
+<td>Caren e Drielle</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Treinamento de duas semanas com o Playbook comercial</td>
+<td>Drielle, com roteiro da V4</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Configurar a IA de Atendimento, testar com número interno e ligar no WhatsApp Oficial e no Instagram</td>
+<td>V4 e Drielle</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Iniciar o placar do dia e a reunião comercial semanal com a planilha</td>
+<td>Caren e Drielle</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Ligar a recuperação de avaliações não convertidas e as listas por interesse</td>
+<td>V4 e Drielle</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Captação ativa no Instagram, dois blocos de 30 min por dia</td>
+<td>SDR</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Onda 3: fevereiro e março de 2027</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>#</th>
+<th>Ação</th>
+<th>Quem faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14</td>
+<td>Ligar as jornadas de inativos, novos clientes, promotoras e indicação</td>
+<td>V4 e Drielle</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Revisar estrelas, textos e objeções com os motivos de perda registrados</td>
+<td>V4 e Drielle</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Revisar as taxas da planilha com o dado real e decidir a segunda consultora</td>
+<td>Caren, Thaís e V4</td>
+</tr>
+</tbody>
+</table></div></div></section>
+<section class="fim"><img src="data:image/png;base64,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" alt="Virtuosa"></section>
+<script>
+{
+for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+document.documentElement.classList.add('js');
+document.querySelectorAll('.band .wrap > *').forEach(e=>e.classList.add('rv'));
+setTimeout(()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('on')),2500);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+}
+</script>
+</body></html>
